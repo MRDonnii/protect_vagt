@@ -1,0 +1,30 @@
+pause:
+  name: Pause notifikationer
+  description: Sætter Protect Vagt-notifikationer på pause i et valgt antal minutter.
+  fields:
+    minutes:
+      name: Minutter
+      description: Antal minutter pausen skal vare (bruger standardpausetid hvis udeladt).
+      required: false
+      example: 30
+      selector:
+        number:
+          min: 1
+          max: 1440
+          unit_of_measurement: min
+
+resume:
+  name: Genoptag notifikationer
+  description: Afslutter en aktiv pause med det samme.
+
+test_plate:
+  name: Test nummerplade
+  description: Evaluerer en nummerplade mod listen af kendte nummerplader og opdaterer sensorerne.
+  fields:
+    plate:
+      name: Nummerplade
+      description: Nummerpladen der skal testes (fx AB12345).
+      required: true
+      example: "AB12345"
+      selector:
+        text:

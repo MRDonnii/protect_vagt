@@ -1,0 +1,102 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Protect Vagt",
+        "description": "Saml Personvagt (persondetektion på kameraer ved fravær/tidsrum) og Nummerpladevagt (kendte vs. ukendte nummerplader) i én integration.",
+        "data": {
+          "person_entities": "Person-kameraer (binary_sensor / sensor)",
+          "presence_entity": "Tilstedeværelses- eller alarm-entitet (valgfri)",
+          "pause_minutes": "Standard pausetid (minutter)",
+          "cooldown_seconds": "Cooldown mellem alarmer (sekunder)",
+          "active_start": "Aktivt tidsrum start (TT:MM)",
+          "active_end": "Aktivt tidsrum slut (TT:MM)",
+          "plate_sensor": "Nummerplade-sensor (valgfri)",
+          "known_plates": "Kendte nummerplader (PLADE=Navn, fx AB12345=Familie)",
+          "unknown_plate_alert": "Alarm ved ukendt nummerplade"
+        }
+      }
+    },
+    "error": {
+      "invalid_time": "Ugyldigt klokkeslæt. Brug formatet TT:MM (fx 22:00)."
+    },
+    "abort": {
+      "single_instance_allowed": "Protect Vagt er allerede konfigureret."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Protect Vagt – indstillinger",
+        "description": "Justér kameraer, tidsrum, cooldown, pause, nummerplade-whitelist og notifikationer.",
+        "data": {
+          "person_entities": "Person-kameraer (binary_sensor / sensor)",
+          "presence_entity": "Tilstedeværelses- eller alarm-entitet (valgfri)",
+          "presence_mode": "Tolkning af tilstedeværelses-entitet",
+          "pause_minutes": "Standard pausetid (minutter)",
+          "cooldown_seconds": "Cooldown mellem alarmer (sekunder)",
+          "active_start": "Aktivt tidsrum start (TT:MM)",
+          "active_end": "Aktivt tidsrum slut (TT:MM)",
+          "plate_sensor": "Nummerplade-sensor (valgfri)",
+          "known_plates": "Kendte nummerplader (PLADE=Navn, fx AB12345=Familie)",
+          "unknown_plate_alert": "Alarm ved ukendt nummerplade",
+          "notify_known_plates": "Send velkomstbesked ved kendt nummerplade",
+          "notify_services": "Notifikations-services",
+          "persistent_notifications": "Vis vedvarende notifikationer i Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_time": "Ugyldigt klokkeslæt. Brug formatet TT:MM (fx 22:00)."
+    }
+  },
+  "selector": {
+    "presence_mode": {
+      "options": {
+        "auto": "Automatisk (alarm tilkoblet / ingen hjemme)",
+        "away": "Aktiv når væk / off / 0",
+        "active_on": "Aktiv når on / væk-sensor er tændt"
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "personvagt_aktiv": {
+        "name": "Personvagt aktiv"
+      },
+      "nummerpladevagt_aktiv": {
+        "name": "Nummerpladevagt aktiv"
+      }
+    },
+    "binary_sensor": {
+      "person_detekteret": {
+        "name": "Person detekteret"
+      },
+      "ukendt_nummerplade": {
+        "name": "Ukendt nummerplade"
+      },
+      "pauset": {
+        "name": "Pauset"
+      }
+    },
+    "sensor": {
+      "seneste_haendelse": {
+        "name": "Seneste hændelse"
+      },
+      "seneste_nummerplade": {
+        "name": "Seneste nummerplade"
+      },
+      "haendelser_i_dag": {
+        "name": "Hændelser i dag"
+      }
+    },
+    "button": {
+      "pause_30_min": {
+        "name": "Pause 30 min"
+      },
+      "nulstil_pause": {
+        "name": "Nulstil pause"
+      }
+    }
+  }
+}

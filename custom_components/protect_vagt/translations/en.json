@@ -1,0 +1,102 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Protect Vagt",
+        "description": "Combine Person Guard (camera person detection during away/active windows) and License Plate Guard (known vs. unknown plates) in one integration.",
+        "data": {
+          "person_entities": "Person camera entities (binary_sensor / sensor)",
+          "presence_entity": "Presence or alarm control panel entity (optional)",
+          "pause_minutes": "Default pause duration (minutes)",
+          "cooldown_seconds": "Alert cooldown (seconds)",
+          "active_start": "Active window start (HH:MM)",
+          "active_end": "Active window end (HH:MM)",
+          "plate_sensor": "License plate sensor (optional)",
+          "known_plates": "Known license plates (PLATE=Name, e.g. AB12345=Familie)",
+          "unknown_plate_alert": "Alert on unknown license plate"
+        }
+      }
+    },
+    "error": {
+      "invalid_time": "Invalid time. Use HH:MM format (e.g. 22:00)."
+    },
+    "abort": {
+      "single_instance_allowed": "Protect Vagt is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Protect Vagt Options",
+        "description": "Adjust cameras, active schedule, cooldown, pause duration, known plate whitelist, and notifications.",
+        "data": {
+          "person_entities": "Person camera entities (binary_sensor / sensor)",
+          "presence_entity": "Presence or alarm control panel entity (optional)",
+          "presence_mode": "Presence entity evaluation mode",
+          "pause_minutes": "Default pause duration (minutes)",
+          "cooldown_seconds": "Alert cooldown (seconds)",
+          "active_start": "Active window start (HH:MM)",
+          "active_end": "Active window end (HH:MM)",
+          "plate_sensor": "License plate sensor (optional)",
+          "known_plates": "Known license plates (PLATE=Name, e.g. AB12345=Familie)",
+          "unknown_plate_alert": "Alert on unknown license plate",
+          "notify_known_plates": "Send welcome notification for known plates",
+          "notify_services": "Notification services",
+          "persistent_notifications": "Show persistent notifications in Home Assistant"
+        }
+      }
+    },
+    "error": {
+      "invalid_time": "Invalid time. Use HH:MM format (e.g. 22:00)."
+    }
+  },
+  "selector": {
+    "presence_mode": {
+      "options": {
+        "auto": "Automatic (alarm armed / nobody home)",
+        "away": "Active when away / off / 0",
+        "active_on": "Active when on / away-sensor is active"
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "personvagt_aktiv": {
+        "name": "Person guard active"
+      },
+      "nummerpladevagt_aktiv": {
+        "name": "Plate guard active"
+      }
+    },
+    "binary_sensor": {
+      "person_detekteret": {
+        "name": "Person detected"
+      },
+      "ukendt_nummerplade": {
+        "name": "Unknown license plate"
+      },
+      "pauset": {
+        "name": "Paused"
+      }
+    },
+    "sensor": {
+      "seneste_haendelse": {
+        "name": "Latest event"
+      },
+      "seneste_nummerplade": {
+        "name": "Latest license plate"
+      },
+      "haendelser_i_dag": {
+        "name": "Events today"
+      }
+    },
+    "button": {
+      "pause_30_min": {
+        "name": "Pause 30 min"
+      },
+      "nulstil_pause": {
+        "name": "Reset pause"
+      }
+    }
+  }
+}
